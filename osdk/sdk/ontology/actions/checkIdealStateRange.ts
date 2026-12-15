@@ -1,0 +1,175 @@
+import type {
+  ActionDefinition,
+  ActionMetadata,
+  ActionParam,
+  ActionReturnTypeForOptions,
+  ApplyActionOptions,
+  ApplyBatchActionOptions,
+} from '@osdk/client';
+import { $osdkMetadata } from '../../OntologyMetadata.js';
+
+export namespace checkIdealStateRange {
+  // Represents the definition of the parameters for the action
+  export type ParamsDefinition = {
+    createdAt: {
+      displayName: 'CreatedAt';
+      multiplicity: false;
+      nullable: false;
+      type: 'timestamp';
+    };
+    egressPermitted: {
+      displayName: 'EgressPermitted';
+      multiplicity: false;
+      nullable: false;
+      type: 'boolean';
+    };
+    entityId: {
+      displayName: 'EntityId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    executionMode: {
+      displayName: 'ExecutionMode';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    governanceStatus: {
+      displayName: 'GovernanceStatus';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    isWithinBounds: {
+      displayName: 'IsWithinBounds';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
+    };
+    rangeMax: {
+      displayName: 'RangeMax';
+      multiplicity: false;
+      nullable: false;
+      type: 'double';
+    };
+    rangeMin: {
+      displayName: 'RangeMin';
+      multiplicity: false;
+      nullable: false;
+      type: 'double';
+    };
+    symbolName: {
+      displayName: 'SymbolName';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    updatedAt: {
+      displayName: 'UpdatedAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    validationDigest: {
+      displayName: 'ValidationDigest';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+  };
+
+  /**
+   * Compares observed symbol values against defined ideal-state ranges.
+   */
+  export interface Params {
+    readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
+
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
+
+    readonly executionMode: ActionParam.PrimitiveType<'string'>;
+
+    readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
+
+    readonly isWithinBounds?: ActionParam.PrimitiveType<'boolean'> | null;
+
+    readonly rangeMax: ActionParam.PrimitiveType<'double'>;
+
+    readonly rangeMin: ActionParam.PrimitiveType<'double'>;
+
+    readonly symbolName: ActionParam.PrimitiveType<'string'>;
+
+    readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly validationDigest: ActionParam.PrimitiveType<'string'>;
+  }
+
+  // Represents a fqn of the action
+  export interface Signatures {
+    /**
+     * Compares observed symbol values against defined ideal-state ranges.
+     */
+    applyAction<OP extends ApplyActionOptions>(
+      args: checkIdealStateRange.Params,
+      options?: OP,
+    ): Promise<ActionReturnTypeForOptions<OP>>;
+
+    batchApplyAction<OP extends ApplyBatchActionOptions>(
+      args: ReadonlyArray<checkIdealStateRange.Params>,
+      options?: OP,
+    ): Promise<ActionReturnTypeForOptions<OP>>;
+  }
+}
+
+/**
+ * Compares observed symbol values against defined ideal-state ranges.
+ *
+ * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
+ * can change the behavior of the applied action. If prefills are configured, null prevents them
+ * from being applied. If a parameter modifies an object's property, null will clear the data from
+ * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
+ * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} entityId
+ * @param {ActionParam.PrimitiveType<"string">} executionMode
+ * @param {ActionParam.PrimitiveType<"string">} governanceStatus
+ * @param {ActionParam.PrimitiveType<"boolean">} [isWithinBounds]
+ * @param {ActionParam.PrimitiveType<"double">} rangeMax
+ * @param {ActionParam.PrimitiveType<"double">} rangeMin
+ * @param {ActionParam.PrimitiveType<"string">} symbolName
+ * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
+ * @param {ActionParam.PrimitiveType<"string">} validationDigest
+ */
+export interface checkIdealStateRange extends ActionDefinition<checkIdealStateRange.Signatures> {
+  __DefinitionMetadata?: {
+    apiName: 'checkIdealStateRange';
+    description: 'Compares observed symbol values against defined ideal-state ranges.';
+    displayName: 'Check Ideal State Range';
+    modifiedEntities: {
+      IdealStateRange: {
+        created: true;
+        modified: false;
+      };
+    };
+    parameters: checkIdealStateRange.ParamsDefinition;
+    rid: 'ri.action.check-ideal-state-range';
+    status: 'ACTIVE';
+    type: 'action';
+    unsanitizedApiName: 'check-ideal-state-range';
+
+    signatures: checkIdealStateRange.Signatures;
+  };
+  apiName: 'checkIdealStateRange';
+  type: 'action';
+  unsanitizedApiName: 'check-ideal-state-range';
+  osdkMetadata: typeof $osdkMetadata;
+}
+
+export const checkIdealStateRange: checkIdealStateRange = {
+  apiName: 'checkIdealStateRange',
+  type: 'action',
+  unsanitizedApiName: 'check-ideal-state-range',
+  osdkMetadata: $osdkMetadata,
+};

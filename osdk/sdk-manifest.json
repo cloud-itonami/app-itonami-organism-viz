@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-organism-viz-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiOrganismViz",
+  "ontologySha256": "eefd571651c0c1128e9d850b435f560722439b6208a2bc35845f623c1c0caddf",
+  "ontologyMetadataSha256": "368d0ae82829d64a4e411f5b0a439112989123666a26248ea9dc86bf3814c86b",
+  "sdkTreeSha256": "f689bc422273e369bbc57d2b6a20e7a2fd9a833bc30f3feb9bc89a57255a3a24",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "c77231fef519024e8dabd025533876f3f0c6d972c27c8cf2bfbf235a36309efc"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "b5f633b4668065ff2ee82d23a045b6a957305618c8ab9d799fd8a7a93d84d0df"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "4ed60c0d12d0179793c55c1e50166f2cf1a57af168ae1f8ea4004b67821bda6e"
+    },
+    {
+      "path": "sdk/ontology/actions/assessCell.ts",
+      "sha256": "03fbad37eefd78319efadec52fff7a01cc579086b262b5130fde0fc3a886284d"
+    },
+    {
+      "path": "sdk/ontology/actions/checkIdealStateRange.ts",
+      "sha256": "a7925873cabbb5372835c6d7e710fbb67b13e1d0596899404ac2d7025578af3f"
+    },
+    {
+      "path": "sdk/ontology/actions/computeAlivenessVector.ts",
+      "sha256": "386ac1aee5fab2ed16d91583de60694b076a78651d8d756de12757bde4b505d8"
+    },
+    {
+      "path": "sdk/ontology/actions/recordObservationCycle.ts",
+      "sha256": "0f5f3b3df0c867afb52a83231a216ec57311aa7d40fc6706f26733f4c0d35f63"
+    },
+    {
+      "path": "sdk/ontology/actions/reportPruningCandidate.ts",
+      "sha256": "de745e6b22ea83127e83f787f86d22f8365d906efcc384f9763b69389b5c8e35"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "10bee836ef603a0bf63c1b4958b9b9ba3723f86c278a17fac158c8423c4d3c20"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "4e2e6d9f52f377fbafe44a8f8ffde8d77baa591c21405068bb8e7574d7ece41e"
+    },
+    {
+      "path": "sdk/ontology/objects/AlivenessVector.ts",
+      "sha256": "4b68940070ef4ae4ab0c0e423ed898e65c3b680cbe0e4a7c2dcd6df4e84c7d86"
+    },
+    {
+      "path": "sdk/ontology/objects/CellAssessment.ts",
+      "sha256": "e473538e5cd20c914f117220738e1430dbf02ee2d0029b0f9230b7a805d25c8f"
+    },
+    {
+      "path": "sdk/ontology/objects/IdealStateRange.ts",
+      "sha256": "23d3603b742e822d0e54ab512133cf576efe040588d8aab2222343401553696d"
+    },
+    {
+      "path": "sdk/ontology/objects/ObservationCycle.ts",
+      "sha256": "ec81373b506de0c2431eb907c5e8bba27f6e3def23388138af68bbb39725adbb"
+    },
+    {
+      "path": "sdk/ontology/objects/OrganismApp.ts",
+      "sha256": "63e31f30d8209536ab561a01b5f693cfbc4c92792dc175c20644ca85cc0dab17"
+    },
+    {
+      "path": "sdk/ontology/objects/PruningCandidate.ts",
+      "sha256": "bebdcb6803a40e9df0c0e68420a2b8d5c3c5744a066b3c1454af7d81eef17c23"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
