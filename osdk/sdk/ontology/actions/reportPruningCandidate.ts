@@ -17,6 +17,12 @@ export namespace reportPruningCandidate {
       nullable: false;
       type: 'string';
     };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -53,17 +59,29 @@ export namespace reportPruningCandidate {
       nullable: false;
       type: 'boolean';
     };
-    pruningRationale: {
-      displayName: 'PruningRationale';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    pruningScore: {
+      displayName: 'PruningScore';
       multiplicity: false;
       nullable: false;
-      type: 'string';
+      type: 'double';
     };
     reportedAt: {
       displayName: 'ReportedAt';
       multiplicity: false;
       nullable: true;
       type: 'timestamp';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -80,10 +98,12 @@ export namespace reportPruningCandidate {
   };
 
   /**
-   * Reports a pruning candidate for human review — the app never removes it automatically.
+   * Reports a pruning candidate for human review; the organism app never auto-deletes — the human decides.
    */
   export interface Params {
     readonly candidateLabel: ActionParam.PrimitiveType<'string'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -97,9 +117,13 @@ export namespace reportPruningCandidate {
 
     readonly isApproved: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly pruningRationale: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly pruningScore: ActionParam.PrimitiveType<'double'>;
 
     readonly reportedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,7 +133,7 @@ export namespace reportPruningCandidate {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Reports a pruning candidate for human review — the app never removes it automatically.
+     * Reports a pruning candidate for human review; the organism app never auto-deletes — the human decides.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: reportPruningCandidate.Params,
@@ -124,28 +148,31 @@ export namespace reportPruningCandidate {
 }
 
 /**
- * Reports a pruning candidate for human review — the app never removes it automatically.
+ * Reports a pruning candidate for human review; the organism app never auto-deletes — the human decides.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
  * @param {ActionParam.PrimitiveType<"string">} candidateLabel
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"boolean">} isApproved
- * @param {ActionParam.PrimitiveType<"string">} pruningRationale
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"double">} pruningScore
  * @param {ActionParam.PrimitiveType<"timestamp">} [reportedAt]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface reportPruningCandidate extends ActionDefinition<reportPruningCandidate.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'reportPruningCandidate';
-    description: 'Reports a pruning candidate for human review — the app never removes it automatically.';
+    description: 'Reports a pruning candidate for human review; the organism app never auto-deletes — the human decides.';
     displayName: 'Report Pruning Candidate';
     modifiedEntities: {
       PruningCandidate: {

@@ -13,7 +13,9 @@ export * as $Interfaces from './ontology/interfaces.js';
 export {
   AlivenessVector,
   CellAssessment,
+  RepositoryAnchor,
   IdealStateRange,
+  SekaiShushuDomain,
   ObservationCycle,
   OrganismApp,
   PruningCandidate,

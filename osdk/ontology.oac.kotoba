@@ -2,115 +2,135 @@
 ; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
 ; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
 
-(ontology cloud.itonami.itonamiorganismviz.ontology
+(ontology cloud.itonami.organismvizaliveness.ontology
   (:version 1)
   (:schema-version "kotoba/oac/v1")
   (:status :active-companion)
-  (:as-of "2026-12-15")
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
   (:authority "cloud-itonami/app-itonami-organism-viz")
-  (:iri-base "https://itonami.cloud/ns/itonami-organism-viz#")
+  (:iri-base "https://itonami.cloud/ns/organism-viz-aliveness#")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
 
-  (class :itonami-organism-viz/ObservationCycle
+  (class :organism-viz-aliveness/OrganismApp
     (:extends [:kotoba/Resource])
-    (:implements [:itonami-organism-viz/DomainGovernedArtifact])
-    (:primary-key :itonami-organism-viz/entityId)
-    (:required [:itonami-organism-viz/entityId :itonami-organism-viz/cycleText :itonami-organism-viz/axisLabel :itonami-organism-viz/axisValue :itonami-organism-viz/axisMax :itonami-organism-viz/recordedAt])
-    (:invariant "The five dimensions M, D, C, P, G must each remain independently computed; no aggregate sum is ever produced.")
-    (:meaning "Dimensional Integrity Guard"))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :organism-viz-aliveness/entityId)
+    (:required [:organism-viz-aliveness/entityId :organism-viz-aliveness/appTitle :organism-viz-aliveness/storageKey :organism-viz-aliveness/storeId :organism-viz-aliveness/lastModifiedAt])
+    (:invariant "mComponent, dComponent, cComponent, pComponent, and gComponent must each be independently present; no aggregate sum property may exist.")
+    (:meaning "Preserves the five-component structure of A(t)=⟨M,D,C,P,G⟩ and forbids scalar reduction."))
 
-  (class :itonami-organism-viz/AlivenessVector
+  (class :organism-viz-aliveness/ObservationCycle
     (:extends [:kotoba/Resource])
-    (:implements [:itonami-organism-viz/DomainGovernedArtifact])
-    (:primary-key :itonami-organism-viz/entityId)
-    (:required [:itonami-organism-viz/entityId :itonami-organism-viz/dimensionM :itonami-organism-viz/dimensionD :itonami-organism-viz/dimensionC :itonami-organism-viz/dimensionP :itonami-organism-viz/dimensionG :itonami-organism-viz/computedAt])
-    (:invariant "Each cycle line must match the pattern 'label / value / max' to be accepted as a valid axis record.")
-    (:meaning "Cycle Text Parser"))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :organism-viz-aliveness/entityId)
+    (:required [:organism-viz-aliveness/entityId :organism-viz-aliveness/cycleIndex :organism-viz-aliveness/cycleText :organism-viz-aliveness/axisLabel :organism-viz-aliveness/axisValue :organism-viz-aliveness/axisMax :organism-viz-aliveness/cellCount])
+    (:invariant "A cycle is admitted only when cycleText parses into valid axis lines of the form 'Label / value / max' and cellCount is non-negative.")
+    (:meaning "Governs admission of observation cycles into the organism record."))
 
-  (class :itonami-organism-viz/IdealStateRange
+  (class :organism-viz-aliveness/AlivenessVector
     (:extends [:kotoba/Resource])
-    (:implements [:itonami-organism-viz/DomainGovernedArtifact])
-    (:primary-key :itonami-organism-viz/entityId)
-    (:required [:itonami-organism-viz/entityId :itonami-organism-viz/symbolName :itonami-organism-viz/rangeMin :itonami-organism-viz/rangeMax :itonami-organism-viz/isWithinBounds])
-    (:invariant "A symbol value is within bounds only if rangeMin <= observedValue <= rangeMax; out-of-range triggers a flag.")
-    (:meaning "Range Boundary Enforcer"))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :organism-viz-aliveness/entityId)
+    (:required [:organism-viz-aliveness/entityId :organism-viz-aliveness/mComponent :organism-viz-aliveness/dComponent :organism-viz-aliveness/cComponent :organism-viz-aliveness/pComponent :organism-viz-aliveness/gComponent :organism-viz-aliveness/computedAt])
+    (:invariant "isApproved must remain false until an explicit human action sets it true; no automated deletion path may exist.")
+    (:meaning "Enforces human-in-the-loop governance over pruning decisions."))
 
-  (class :itonami-organism-viz/CellAssessment
+  (class :organism-viz-aliveness/IdealStateRange
     (:extends [:kotoba/Resource])
-    (:implements [:itonami-organism-viz/DomainGovernedArtifact])
-    (:primary-key :itonami-organism-viz/entityId)
-    (:required [:itonami-organism-viz/entityId :itonami-organism-viz/cellLabel :itonami-organism-viz/cellCount :itonami-organism-viz/assessmentScore :itonami-organism-viz/assessedAt])
-    (:invariant "A pruning candidate is never auto-removed; isApproved must be explicitly set by a human actor.")
-    (:meaning "Human-Decision Gate"))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :organism-viz-aliveness/entityId)
+    (:required [:organism-viz-aliveness/entityId :organism-viz-aliveness/symbolName :organism-viz-aliveness/lowerBound :organism-viz-aliveness/upperBound :organism-viz-aliveness/isWithinRange])
+    (:invariant "lowerBound must be less than or equal to upperBound; isWithinRange is derived, not manually set.")
+    (:meaning "Ensures ideal state ranges are well-formed and used for reconciliation."))
 
-  (class :itonami-organism-viz/PruningCandidate
+  (class :organism-viz-aliveness/CellAssessment
     (:extends [:kotoba/Resource])
-    (:implements [:itonami-organism-viz/DomainGovernedArtifact])
-    (:primary-key :itonami-organism-viz/entityId)
-    (:required [:itonami-organism-viz/entityId :itonami-organism-viz/candidateLabel :itonami-organism-viz/pruningRationale :itonami-organism-viz/isApproved :itonami-organism-viz/reportedAt])
-    (:invariant "An organism app transitions between active and inactive states only through explicit assessment actions.")
-    (:meaning "App State Manager"))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :organism-viz-aliveness/entityId)
+    (:required [:organism-viz-aliveness/entityId :organism-viz-aliveness/cellLabel :organism-viz-aliveness/assessmentScore :organism-viz-aliveness/isViable :organism-viz-aliveness/assessedAt])
+    (:invariant "egressPermitted must be false for all organism app instances; external communication is prohibited.")
+    (:meaning "Enforces the local-first, no-egress posture defined by ADR-2608130100."))
 
-  (class :itonami-organism-viz/OrganismApp
+  (class :organism-viz-aliveness/PruningCandidate
     (:extends [:kotoba/Resource])
-    (:implements [:itonami-organism-viz/DomainGovernedArtifact])
-    (:primary-key :itonami-organism-viz/entityId)
-    (:required [:itonami-organism-viz/entityId :itonami-organism-viz/appTitle :itonami-organism-viz/storageKey :itonami-organism-viz/isActive :itonami-organism-viz/lastEvaluatedAt])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :organism-viz-aliveness/entityId)
+    (:required [:organism-viz-aliveness/entityId :organism-viz-aliveness/candidateLabel :organism-viz-aliveness/pruningScore :organism-viz-aliveness/isApproved :organism-viz-aliveness/reportedAt])
     (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
-    (:meaning "The top-level application entity that aggregates cycles, aliveness vectors, and assessments."))
+    (:meaning "A reported candidate for pruning; the app never deletes it automatically — a human decides whether to prune."))
 
-  (relation :itonami-organism-viz/cycleBelongsToOrganism
-    (:from :itonami-organism-viz/ObservationCycle)
-    (:to :itonami-organism-viz/OrganismApp)
-    (:foreign-key :itonami-organism-viz/entityId))
+  (relation :organism-viz-aliveness/organismHasObservationCycle
+    (:from :organism-viz-aliveness/OrganismApp)
+    (:to :organism-viz-aliveness/ObservationCycle)
+    (:foreign-key :organism-viz-aliveness/entityId))
 
-  (relation :itonami-organism-viz/alivenessDerivedFromCycles
-    (:from :itonami-organism-viz/AlivenessVector)
-    (:to :itonami-organism-viz/ObservationCycle)
-    (:foreign-key :itonami-organism-viz/entityId))
+  (relation :organism-viz-aliveness/organismHasAlivenessVector
+    (:from :organism-viz-aliveness/OrganismApp)
+    (:to :organism-viz-aliveness/AlivenessVector)
+    (:foreign-key :organism-viz-aliveness/entityId))
 
-  (relation :itonami-organism-viz/idealStateChecksRange
-    (:from :itonami-organism-viz/IdealStateRange)
-    (:to :itonami-organism-viz/AlivenessVector)
-    (:foreign-key :itonami-organism-viz/entityId))
+  (relation :organism-viz-aliveness/observationCycleYieldsAliveness
+    (:from :organism-viz-aliveness/ObservationCycle)
+    (:to :organism-viz-aliveness/AlivenessVector)
+    (:foreign-key :organism-viz-aliveness/entityId))
 
-  (relation :itonami-organism-viz/cellAssessmentBelongsToOrganism
-    (:from :itonami-organism-viz/CellAssessment)
-    (:to :itonami-organism-viz/OrganismApp)
-    (:foreign-key :itonami-organism-viz/entityId))
+  (relation :organism-viz-aliveness/organismHasIdealStateRange
+    (:from :organism-viz-aliveness/OrganismApp)
+    (:to :organism-viz-aliveness/IdealStateRange)
+    (:foreign-key :organism-viz-aliveness/entityId))
 
-  (relation :itonami-organism-viz/pruningCandidateTargetsOrganism
-    (:from :itonami-organism-viz/PruningCandidate)
-    (:to :itonami-organism-viz/OrganismApp)
-    (:foreign-key :itonami-organism-viz/entityId))
+  (relation :organism-viz-aliveness/organismHasPruningCandidate
+    (:from :organism-viz-aliveness/OrganismApp)
+    (:to :organism-viz-aliveness/PruningCandidate)
+    (:foreign-key :organism-viz-aliveness/entityId))
 
-  (action :itonami-organism-viz/record-observation-cycle
-    (:target :itonami-organism-viz/ObservationCycle)
+  (cross-relation :organism-viz-aliveness/organismVizAlivenessToRepositoryAnchor
+    (:from :organism-viz-aliveness/OrganismApp)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :organism-viz-aliveness/repositoryAnchorId))
+
+  (cross-relation :organism-viz-aliveness/organismVizAlivenessToCanonicalParent
+    (:from :organism-viz-aliveness/OrganismApp)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :organism-viz-aliveness/canonicalTargetId))
+
+  (action :organism-viz-aliveness/record-observation-cycle
+    (:target :organism-viz-aliveness/ObservationCycle)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Records a new observation cycle by parsing axis lines from pasted text."))
+    (:meaning "Records a new observation cycle by parsing axis lines (e.g. Motion / 7 / 10) from pasted text and creating a cycle entity."))
 
-  (action :itonami-organism-viz/compute-aliveness-vector
-    (:target :itonami-organism-viz/AlivenessVector)
+  (action :organism-viz-aliveness/compute-aliveness-vector
+    (:target :organism-viz-aliveness/AlivenessVector)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Computes the five-dimension aliveness vector A(t) = ⟨M,D,C,P,G⟩ from recorded cycles."))
+    (:meaning "Computes the five-dimensional aliveness vector A(t)=⟨M,D,C,P,G⟩ from linked observation cycles without producing a scalar total."))
 
-  (action :itonami-organism-viz/check-ideal-state-range
-    (:target :itonami-organism-viz/IdealStateRange)
+  (action :organism-viz-aliveness/check-ideal-state-range
+    (:target :organism-viz-aliveness/IdealStateRange)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Compares observed symbol values against defined ideal-state ranges."))
+    (:meaning "Reconciles current organism metrics against defined ideal state ranges (e.g. v_adr, n_cells) and updates isWithinRange."))
 
-  (action :itonami-organism-viz/assess-cell
-    (:target :itonami-organism-viz/CellAssessment)
+  (action :organism-viz-aliveness/assess-cell
+    (:target :organism-viz-aliveness/CellAssessment)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Performs an evaluation of a single cell and records the assessment score."))
+    (:meaning "Performs an individual cell assessment, evaluating viability and scoring against ideal state ranges."))
 
-  (action :itonami-organism-viz/report-pruning-candidate
-    (:target :itonami-organism-viz/PruningCandidate)
+  (action :organism-viz-aliveness/report-pruning-candidate
+    (:target :organism-viz-aliveness/PruningCandidate)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Reports a pruning candidate for human review — the app never removes it automatically."))
+    (:meaning "Reports a pruning candidate for human review; the organism app never auto-deletes — the human decides."))
 
 )

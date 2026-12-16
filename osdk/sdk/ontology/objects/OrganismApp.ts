@@ -2,8 +2,11 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { ObservationCycle } from './ObservationCycle.js';
-import type { CellAssessment } from './CellAssessment.js';
+import type { AlivenessVector } from './AlivenessVector.js';
+import type { IdealStateRange } from './IdealStateRange.js';
 import type { PruningCandidate } from './PruningCandidate.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -20,21 +23,27 @@ import type {
 export namespace OrganismApp {
   export type PropertyKeys =
     | 'appTitle'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isActive'
-    | 'lastEvaluatedAt'
+    | 'lastModifiedAt'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'storageKey'
+    | 'storeId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly cellAssessments: $SingleLinkAccessor<CellAssessment>;
-    readonly observationCycles: $SingleLinkAccessor<ObservationCycle>;
-    readonly pruningCandidates: $SingleLinkAccessor<PruningCandidate>;
+    readonly alivenessVectors: AlivenessVector.ObjectSet;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly idealStateRanges: IdealStateRange.ObjectSet;
+    readonly observationCycles: ObservationCycle.ObjectSet;
+    readonly pruningCandidates: PruningCandidate.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
@@ -44,6 +53,12 @@ export namespace OrganismApp {
      *   display name: 'AppTitle'
      */
     readonly appTitle: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -77,21 +92,33 @@ export namespace OrganismApp {
     /**
      *   property status: active
      *
-     *   display name: 'IsActive'
+     *   display name: 'LastModifiedAt'
      */
-    readonly isActive: $PropType['boolean'] | undefined;
+    readonly lastModifiedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastEvaluatedAt'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly lastEvaluatedAt: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'StorageKey'
      */
     readonly storageKey: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StoreId'
+     */
+    readonly storeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -134,7 +161,7 @@ export interface OrganismApp extends $ObjectTypeDefinition {
     strictProps: OrganismApp.StrictProps;
     requiredProps: 'entityId';
     apiName: 'OrganismApp';
-    description: 'The top-level application entity that aggregates cycles, aliveness vectors, and assessments.';
+    description: 'The top-level organism visualization application instance that owns observation cycles, aliveness vectors, and pruning candidates.';
     displayName: 'Organism App';
     icon: {
       type: 'blueprint';
@@ -143,15 +170,18 @@ export interface OrganismApp extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      cellAssessments: $ObjectMetadata.Link<CellAssessment, false>;
-      observationCycles: $ObjectMetadata.Link<ObservationCycle, false>;
-      pruningCandidates: $ObjectMetadata.Link<PruningCandidate, false>;
+      alivenessVectors: $ObjectMetadata.Link<AlivenessVector, true>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      idealStateRanges: $ObjectMetadata.Link<IdealStateRange, true>;
+      observationCycles: $ObjectMetadata.Link<ObservationCycle, true>;
+      pruningCandidates: $ObjectMetadata.Link<PruningCandidate, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -163,6 +193,12 @@ export interface OrganismApp extends $ObjectTypeDefinition {
        *   display name: 'AppTitle'
        */
       appTitle: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -196,21 +232,33 @@ export interface OrganismApp extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsActive'
+       *   display name: 'LastModifiedAt'
        */
-      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      lastModifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastEvaluatedAt'
+       *   display name: 'OntologyVerificationState'
        */
-      lastEvaluatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'StorageKey'
        */
       storageKey: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StoreId'
+       */
+      storeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

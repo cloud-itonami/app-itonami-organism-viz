@@ -1,7 +1,6 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { OrganismApp } from './OrganismApp.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -19,19 +18,20 @@ export namespace CellAssessment {
   export type PropertyKeys =
     | 'assessedAt'
     | 'assessmentScore'
-    | 'cellCount'
+    | 'canonicalTargetId'
     | 'cellLabel'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
+    | 'isViable'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
-  export interface Links {
-    readonly organismApp: OrganismApp.ObjectSet;
-  }
+  export type Links = {};
 
   export interface Props {
     /**
@@ -49,9 +49,9 @@ export namespace CellAssessment {
     /**
      *   property status: active
      *
-     *   display name: 'CellCount'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly cellCount: $PropType['integer'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -88,6 +88,24 @@ export namespace CellAssessment {
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'IsViable'
+     */
+    readonly isViable: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -130,7 +148,7 @@ export interface CellAssessment extends $ObjectTypeDefinition {
     strictProps: CellAssessment.StrictProps;
     requiredProps: 'entityId';
     apiName: 'CellAssessment';
-    description: 'An evaluation record for a single cell within the organism ecosystem.';
+    description: 'An individual assessment of a cell within the organism, evaluating its state against ideal ranges.';
     displayName: 'Cell Assessment';
     icon: {
       type: 'blueprint';
@@ -139,14 +157,12 @@ export interface CellAssessment extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
-    links: {
-      organismApp: $ObjectMetadata.Link<OrganismApp, true>;
-    };
+    links: {};
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
@@ -166,9 +182,9 @@ export interface CellAssessment extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CellCount'
+       *   display name: 'CanonicalTargetId'
        */
-      cellCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -205,6 +221,24 @@ export interface CellAssessment extends $ObjectTypeDefinition {
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'IsViable'
+       */
+      isViable: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

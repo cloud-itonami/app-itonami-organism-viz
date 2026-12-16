@@ -2,7 +2,7 @@
   "actionTypes": {
     "assess-cell": {
       "apiName": "assess-cell",
-      "description": "Performs an evaluation of a single cell and records the assessment score.",
+      "description": "Performs an individual cell assessment, evaluating viability and scoring against ideal state ranges.",
       "displayName": "Assess Cell",
       "operations": [
         {
@@ -29,13 +29,13 @@
           "required": true,
           "typeClasses": []
         },
-        "cellCount": {
+        "canonicalTargetId": {
           "dataType": {
-            "type": "integer"
+            "type": "string"
           },
           "description": "",
-          "displayName": "CellCount",
-          "required": true,
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "cellLabel": {
@@ -136,6 +136,33 @@
             }
           }
         },
+        "isViable": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsViable",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
         "updatedAt": {
           "dataType": {
             "type": "timestamp"
@@ -160,7 +187,7 @@
     },
     "check-ideal-state-range": {
       "apiName": "check-ideal-state-range",
-      "description": "Compares observed symbol values against defined ideal-state ranges.",
+      "description": "Reconciles current organism metrics against defined ideal state ranges (e.g. v_adr, n_cells) and updates isWithinRange.",
       "displayName": "Check Ideal State Range",
       "operations": [
         {
@@ -169,6 +196,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -258,31 +294,40 @@
             }
           }
         },
-        "isWithinBounds": {
+        "isWithinRange": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsWithinBounds",
+          "displayName": "IsWithinRange",
           "required": false,
           "typeClasses": []
         },
-        "rangeMax": {
+        "lowerBound": {
           "dataType": {
             "type": "double"
           },
           "description": "",
-          "displayName": "RangeMax",
+          "displayName": "LowerBound",
           "required": true,
           "typeClasses": []
         },
-        "rangeMin": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "double"
+            "type": "string"
           },
           "description": "",
-          "displayName": "RangeMin",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "symbolName": {
@@ -303,6 +348,15 @@
           "required": false,
           "typeClasses": []
         },
+        "upperBound": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "UpperBound",
+          "required": true,
+          "typeClasses": []
+        },
         "validationDigest": {
           "dataType": {
             "type": "string"
@@ -318,7 +372,7 @@
     },
     "compute-aliveness-vector": {
       "apiName": "compute-aliveness-vector",
-      "description": "Computes the five-dimension aliveness vector A(t) = ⟨M,D,C,P,G⟩ from recorded cycles.",
+      "description": "Computes the five-dimensional aliveness vector A(t)=⟨M,D,C,P,G⟩ from linked observation cycles without producing a scalar total.",
       "displayName": "Compute Aliveness Vector",
       "operations": [
         {
@@ -327,6 +381,24 @@
         }
       ],
       "parameters": {
+        "cComponent": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "CComponent",
+          "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "computedAt": {
           "dataType": {
             "type": "timestamp"
@@ -345,49 +417,13 @@
           "required": true,
           "typeClasses": []
         },
-        "dimensionC": {
+        "dComponent": {
           "dataType": {
             "type": "double"
           },
           "description": "",
-          "displayName": "DimensionC",
+          "displayName": "DComponent",
           "required": true,
-          "typeClasses": []
-        },
-        "dimensionD": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "DimensionD",
-          "required": true,
-          "typeClasses": []
-        },
-        "dimensionG": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "DimensionG",
-          "required": false,
-          "typeClasses": []
-        },
-        "dimensionM": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "DimensionM",
-          "required": true,
-          "typeClasses": []
-        },
-        "dimensionP": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "DimensionP",
-          "required": false,
           "typeClasses": []
         },
         "egressPermitted": {
@@ -435,6 +471,15 @@
             }
           }
         },
+        "gComponent": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "GComponent",
+          "required": false,
+          "typeClasses": []
+        },
         "governanceStatus": {
           "dataType": {
             "type": "string"
@@ -469,6 +514,42 @@
               }
             }
           }
+        },
+        "mComponent": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "MComponent",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "pComponent": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "PComponent",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
         },
         "updatedAt": {
           "dataType": {
@@ -494,7 +575,7 @@
     },
     "record-observation-cycle": {
       "apiName": "record-observation-cycle",
-      "description": "Records a new observation cycle by parsing axis lines from pasted text.",
+      "description": "Records a new observation cycle by parsing axis lines (e.g. Motion / 7 / 10) from pasted text and creating a cycle entity.",
       "displayName": "Record Observation Cycle",
       "operations": [
         {
@@ -527,7 +608,25 @@
           },
           "description": "",
           "displayName": "AxisValue",
-          "required": true,
+          "required": false,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "cellCount": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "CellCount",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -536,6 +635,15 @@
           },
           "description": "",
           "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "cycleIndex": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "CycleIndex",
           "required": true,
           "typeClasses": []
         },
@@ -628,12 +736,21 @@
             }
           }
         },
-        "recordedAt": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "timestamp"
+            "type": "string"
           },
           "description": "",
-          "displayName": "RecordedAt",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -661,7 +778,7 @@
     },
     "report-pruning-candidate": {
       "apiName": "report-pruning-candidate",
-      "description": "Reports a pruning candidate for human review — the app never removes it automatically.",
+      "description": "Reports a pruning candidate for human review; the organism app never auto-deletes — the human decides.",
       "displayName": "Report Pruning Candidate",
       "operations": [
         {
@@ -677,6 +794,15 @@
           "description": "",
           "displayName": "CandidateLabel",
           "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -777,12 +903,21 @@
           "required": true,
           "typeClasses": []
         },
-        "pruningRationale": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "PruningRationale",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "pruningScore": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "PruningScore",
           "required": true,
           "typeClasses": []
         },
@@ -792,6 +927,15 @@
           },
           "description": "",
           "displayName": "ReportedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -820,117 +964,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-organism-viz under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "AlivenessVector": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -939,20 +1075,21 @@
       },
       "linkTypes": [
         {
-          "apiName": "sourceCycles",
-          "cardinality": "MANY",
-          "displayName": "sourceCycles",
-          "linkTypeRid": "ri.AlivenessVector.aliveness-derived-from-cycles.ObservationCycle",
-          "objectTypeApiName": "ObservationCycle",
+          "apiName": "organismApp",
+          "cardinality": "ONE",
+          "displayName": "organismApp",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.OrganismApp.organism-has-aliveness-vector.AlivenessVector",
+          "objectTypeApiName": "OrganismApp",
           "status": "ACTIVE"
         },
         {
-          "apiName": "idealStateRanges",
+          "apiName": "observationCycle",
           "cardinality": "ONE",
-          "displayName": "idealStateRanges",
+          "displayName": "observationCycle",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.IdealStateRange.ideal-state-checks-range.AlivenessVector",
-          "objectTypeApiName": "IdealStateRange",
+          "linkTypeRid": "ri.ObservationCycle.observation-cycle-yields-aliveness.AlivenessVector",
+          "objectTypeApiName": "ObservationCycle",
           "status": "ACTIVE"
         }
       ],
@@ -960,7 +1097,7 @@
         "aliases": [],
         "apiName": "AlivenessVector",
         "datasources": [],
-        "description": "Computed aliveness state A(t) = ⟨M, D, C, P, G⟩ — five independent dimensions, never summed.",
+        "description": "The five-dimensional aliveness vector A(t)=⟨M,D,C,P,G⟩ computed from observation cycles; never reduced to a single scalar.",
         "displayName": "Aliveness Vector",
         "icon": {
           "color": "#2D72D2",
@@ -970,6 +1107,30 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "cComponent": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "CComponent",
+            "rid": "ri.AlivenessVector.cComponent",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.AlivenessVector.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "computedAt": {
             "dataType": {
               "type": "timestamp"
@@ -994,60 +1155,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "dimensionC": {
+          "dComponent": {
             "dataType": {
               "type": "double"
             },
-            "displayName": "DimensionC",
-            "rid": "ri.AlivenessVector.dimensionC",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "dimensionD": {
-            "dataType": {
-              "type": "double"
-            },
-            "displayName": "DimensionD",
-            "rid": "ri.AlivenessVector.dimensionD",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "dimensionG": {
-            "dataType": {
-              "type": "double"
-            },
-            "displayName": "DimensionG",
-            "rid": "ri.AlivenessVector.dimensionG",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "dimensionM": {
-            "dataType": {
-              "type": "double"
-            },
-            "displayName": "DimensionM",
-            "rid": "ri.AlivenessVector.dimensionM",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "dimensionP": {
-            "dataType": {
-              "type": "double"
-            },
-            "displayName": "DimensionP",
-            "rid": "ri.AlivenessVector.dimensionP",
+            "displayName": "DComponent",
+            "rid": "ri.AlivenessVector.dComponent",
             "status": {
               "type": "active"
             },
@@ -1090,12 +1203,72 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "gComponent": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "GComponent",
+            "rid": "ri.AlivenessVector.gComponent",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "governanceStatus": {
             "dataType": {
               "type": "string"
             },
             "displayName": "GovernanceStatus",
             "rid": "ri.AlivenessVector.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "mComponent": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "MComponent",
+            "rid": "ri.AlivenessVector.mComponent",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.AlivenessVector.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "pComponent": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "PComponent",
+            "rid": "ri.AlivenessVector.pComponent",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.AlivenessVector.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1136,28 +1309,19 @@
     "CellAssessment": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
           "propertiesV2": {}
         }
       },
-      "linkTypes": [
-        {
-          "apiName": "organismApp",
-          "cardinality": "MANY",
-          "displayName": "organismApp",
-          "linkTypeRid": "ri.CellAssessment.cell-assessment-belongs-to-organism.OrganismApp",
-          "objectTypeApiName": "OrganismApp",
-          "status": "ACTIVE"
-        }
-      ],
+      "linkTypes": [],
       "objectType": {
         "aliases": [],
         "apiName": "CellAssessment",
         "datasources": [],
-        "description": "An evaluation record for a single cell within the organism ecosystem.",
+        "description": "An individual assessment of a cell within the organism, evaluating its state against ideal ranges.",
         "displayName": "Cell Assessment",
         "icon": {
           "color": "#2D72D2",
@@ -1191,12 +1355,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "cellCount": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "CellCount",
-            "rid": "ri.CellAssessment.cellCount",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.CellAssessment.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1275,6 +1439,42 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "isViable": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsViable",
+            "rid": "ri.CellAssessment.isViable",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.CellAssessment.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.CellAssessment.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "updatedAt": {
             "dataType": {
               "type": "timestamp"
@@ -1309,7 +1509,7 @@
     "IdealStateRange": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1318,11 +1518,12 @@
       },
       "linkTypes": [
         {
-          "apiName": "alivenessVector",
-          "cardinality": "MANY",
-          "displayName": "alivenessVector",
-          "linkTypeRid": "ri.IdealStateRange.ideal-state-checks-range.AlivenessVector",
-          "objectTypeApiName": "AlivenessVector",
+          "apiName": "organismApp",
+          "cardinality": "ONE",
+          "displayName": "organismApp",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.OrganismApp.organism-has-ideal-state-range.IdealStateRange",
+          "objectTypeApiName": "OrganismApp",
           "status": "ACTIVE"
         }
       ],
@@ -1330,7 +1531,7 @@
         "aliases": [],
         "apiName": "IdealStateRange",
         "datasources": [],
-        "description": "A symbol range definition used to check whether observed values fall within acceptable bounds.",
+        "description": "A named symbol range defining the ideal state for a given metric (e.g. v_adr, n_cells) used during range reconciliation.",
         "displayName": "Ideal State Range",
         "icon": {
           "color": "#2D72D2",
@@ -1340,6 +1541,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.IdealStateRange.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1400,36 +1613,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isWithinBounds": {
+          "isWithinRange": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsWithinBounds",
-            "rid": "ri.IdealStateRange.isWithinBounds",
+            "displayName": "IsWithinRange",
+            "rid": "ri.IdealStateRange.isWithinRange",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "rangeMax": {
+          "lowerBound": {
             "dataType": {
               "type": "double"
             },
-            "displayName": "RangeMax",
-            "rid": "ri.IdealStateRange.rangeMax",
+            "displayName": "LowerBound",
+            "rid": "ri.IdealStateRange.lowerBound",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "rangeMin": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "double"
+              "type": "string"
             },
-            "displayName": "RangeMin",
-            "rid": "ri.IdealStateRange.rangeMin",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.IdealStateRange.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.IdealStateRange.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1460,6 +1685,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "upperBound": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "UpperBound",
+            "rid": "ri.IdealStateRange.upperBound",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "validationDigest": {
             "dataType": {
               "type": "string"
@@ -1482,7 +1719,7 @@
     "ObservationCycle": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1492,18 +1729,18 @@
       "linkTypes": [
         {
           "apiName": "organismApp",
-          "cardinality": "MANY",
+          "cardinality": "ONE",
           "displayName": "organismApp",
-          "linkTypeRid": "ri.ObservationCycle.cycle-belongs-to-organism.OrganismApp",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.OrganismApp.organism-has-observation-cycle.ObservationCycle",
           "objectTypeApiName": "OrganismApp",
           "status": "ACTIVE"
         },
         {
           "apiName": "alivenessVectors",
-          "cardinality": "ONE",
+          "cardinality": "MANY",
           "displayName": "alivenessVectors",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.AlivenessVector.aliveness-derived-from-cycles.ObservationCycle",
+          "linkTypeRid": "ri.ObservationCycle.observation-cycle-yields-aliveness.AlivenessVector",
           "objectTypeApiName": "AlivenessVector",
           "status": "ACTIVE"
         }
@@ -1512,7 +1749,7 @@
         "aliases": [],
         "apiName": "ObservationCycle",
         "datasources": [],
-        "description": "A single observation cycle recording axis values and narrative text for an organism.",
+        "description": "A single observation cycle recording axis values (Motion, etc.) and cell counts for aliveness computation.",
         "displayName": "Observation Cycle",
         "icon": {
           "color": "#2D72D2",
@@ -1558,12 +1795,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ObservationCycle.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "cellCount": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "CellCount",
+            "rid": "ri.ObservationCycle.cellCount",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
             },
             "displayName": "CreatedAt",
             "rid": "ri.ObservationCycle.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "cycleIndex": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "CycleIndex",
+            "rid": "ri.ObservationCycle.cycleIndex",
             "status": {
               "type": "active"
             },
@@ -1630,12 +1903,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "recordedAt": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "RecordedAt",
-            "rid": "ri.ObservationCycle.recordedAt",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ObservationCycle.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ObservationCycle.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1676,7 +1961,7 @@
     "OrganismApp": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1686,29 +1971,52 @@
       "linkTypes": [
         {
           "apiName": "observationCycles",
-          "cardinality": "ONE",
+          "cardinality": "MANY",
           "displayName": "observationCycles",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.ObservationCycle.cycle-belongs-to-organism.OrganismApp",
+          "linkTypeRid": "ri.OrganismApp.organism-has-observation-cycle.ObservationCycle",
           "objectTypeApiName": "ObservationCycle",
           "status": "ACTIVE"
         },
         {
-          "apiName": "cellAssessments",
-          "cardinality": "ONE",
-          "displayName": "cellAssessments",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.CellAssessment.cell-assessment-belongs-to-organism.OrganismApp",
-          "objectTypeApiName": "CellAssessment",
+          "apiName": "alivenessVectors",
+          "cardinality": "MANY",
+          "displayName": "alivenessVectors",
+          "linkTypeRid": "ri.OrganismApp.organism-has-aliveness-vector.AlivenessVector",
+          "objectTypeApiName": "AlivenessVector",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "idealStateRanges",
+          "cardinality": "MANY",
+          "displayName": "idealStateRanges",
+          "linkTypeRid": "ri.OrganismApp.organism-has-ideal-state-range.IdealStateRange",
+          "objectTypeApiName": "IdealStateRange",
           "status": "ACTIVE"
         },
         {
           "apiName": "pruningCandidates",
-          "cardinality": "ONE",
+          "cardinality": "MANY",
           "displayName": "pruningCandidates",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.PruningCandidate.pruning-candidate-targets-organism.OrganismApp",
+          "linkTypeRid": "ri.OrganismApp.organism-has-pruning-candidate.PruningCandidate",
           "objectTypeApiName": "PruningCandidate",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.organism-viz-aliveness-to-repository-anchor.OrganismApp",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.organism-viz-aliveness-to-canonical-parent.OrganismApp",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1716,7 +2024,7 @@
         "aliases": [],
         "apiName": "OrganismApp",
         "datasources": [],
-        "description": "The top-level application entity that aggregates cycles, aliveness vectors, and assessments.",
+        "description": "The top-level organism visualization application instance that owns observation cycles, aliveness vectors, and pruning candidates.",
         "displayName": "Organism App",
         "icon": {
           "color": "#2D72D2",
@@ -1732,6 +2040,18 @@
             },
             "displayName": "AppTitle",
             "rid": "ri.OrganismApp.appTitle",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.OrganismApp.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1798,24 +2118,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isActive": {
+          "lastModifiedAt": {
             "dataType": {
-              "type": "boolean"
+              "type": "timestamp"
             },
-            "displayName": "IsActive",
-            "rid": "ri.OrganismApp.isActive",
+            "displayName": "LastModifiedAt",
+            "rid": "ri.OrganismApp.lastModifiedAt",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lastEvaluatedAt": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "LastEvaluatedAt",
-            "rid": "ri.OrganismApp.lastEvaluatedAt",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.OrganismApp.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.OrganismApp.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1828,6 +2160,18 @@
             },
             "displayName": "StorageKey",
             "rid": "ri.OrganismApp.storageKey",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "storeId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "StoreId",
+            "rid": "ri.OrganismApp.storeId",
             "status": {
               "type": "active"
             },
@@ -1868,7 +2212,7 @@
     "PruningCandidate": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1878,9 +2222,10 @@
       "linkTypes": [
         {
           "apiName": "organismApp",
-          "cardinality": "MANY",
+          "cardinality": "ONE",
           "displayName": "organismApp",
-          "linkTypeRid": "ri.PruningCandidate.pruning-candidate-targets-organism.OrganismApp",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.OrganismApp.organism-has-pruning-candidate.PruningCandidate",
           "objectTypeApiName": "OrganismApp",
           "status": "ACTIVE"
         }
@@ -1889,7 +2234,7 @@
         "aliases": [],
         "apiName": "PruningCandidate",
         "datasources": [],
-        "description": "A reported pruning candidate — the app never removes it; a human decides whether to prune.",
+        "description": "A reported candidate for pruning; the app never deletes it automatically — a human decides whether to prune.",
         "displayName": "Pruning Candidate",
         "icon": {
           "color": "#2D72D2",
@@ -1905,6 +2250,18 @@
             },
             "displayName": "CandidateLabel",
             "rid": "ri.PruningCandidate.candidateLabel",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.PruningCandidate.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1983,12 +2340,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "pruningRationale": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "PruningRationale",
-            "rid": "ri.PruningCandidate.pruningRationale",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.PruningCandidate.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "pruningScore": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "PruningScore",
+            "rid": "ri.PruningCandidate.pruningScore",
             "status": {
               "type": "active"
             },
@@ -2001,6 +2370,18 @@
             },
             "displayName": "ReportedAt",
             "rid": "ri.PruningCandidate.reportedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.PruningCandidate.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -2037,54 +2418,176 @@
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "organismVizAlivenessGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "organismVizAlivenessGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.organism-viz-aliveness-to-repository-anchor.OrganismApp",
+          "objectTypeApiName": "OrganismApp",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "organismVizAlivenessDomainItems",
+          "cardinality": "MANY",
+          "displayName": "organismVizAlivenessDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.organism-viz-aliveness-to-canonical-parent.OrganismApp",
+          "objectTypeApiName": "OrganismApp",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiOrganismViz",
-    "description": "Ontology for tracking organism aliveness across five dimensions (M, D, C, P, G), observation cycles, ideal-state ranges, cell assessments, and pruning candidates within the Itonami ecosystem.",
-    "displayName": "Organism Viz Ontology",
+    "description": "Models the five-dimensional aliveness vector A(t)=⟨M,D,C,P,G⟩ of an Itonami organism, its observation cycles, ideal-state ranges, cell assessments, and pruning candidates within a local-first Tauri ap",
+    "displayName": "Organism Viz Aliveness Ontology",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-organism-viz-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

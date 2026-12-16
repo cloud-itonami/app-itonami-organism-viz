@@ -1,8 +1,8 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
+import type { OrganismApp } from './OrganismApp.js';
 import type { ObservationCycle } from './ObservationCycle.js';
-import type { IdealStateRange } from './IdealStateRange.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,26 +18,41 @@ import type {
 
 export namespace AlivenessVector {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'cComponent'
     | 'computedAt'
     | 'createdAt'
-    | 'dimensionC'
-    | 'dimensionD'
-    | 'dimensionG'
-    | 'dimensionM'
-    | 'dimensionP'
+    | 'dComponent'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
+    | 'gComponent'
     | 'governanceStatus'
+    | 'mComponent'
+    | 'ontologyVerificationState'
+    | 'pComponent'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly idealStateRanges: $SingleLinkAccessor<IdealStateRange>;
-    readonly sourceCycles: ObservationCycle.ObjectSet;
+    readonly observationCycle: $SingleLinkAccessor<ObservationCycle>;
+    readonly organismApp: $SingleLinkAccessor<OrganismApp>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CComponent'
+     */
+    readonly cComponent: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -53,33 +68,9 @@ export namespace AlivenessVector {
     /**
      *   property status: active
      *
-     *   display name: 'DimensionC'
+     *   display name: 'DComponent'
      */
-    readonly dimensionC: $PropType['double'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'DimensionD'
-     */
-    readonly dimensionD: $PropType['double'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'DimensionG'
-     */
-    readonly dimensionG: $PropType['double'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'DimensionM'
-     */
-    readonly dimensionM: $PropType['double'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'DimensionP'
-     */
-    readonly dimensionP: $PropType['double'] | undefined;
+    readonly dComponent: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -101,9 +92,39 @@ export namespace AlivenessVector {
     /**
      *   property status: active
      *
+     *   display name: 'GComponent'
+     */
+    readonly gComponent: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'MComponent'
+     */
+    readonly mComponent: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'PComponent'
+     */
+    readonly pComponent: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -146,7 +167,7 @@ export interface AlivenessVector extends $ObjectTypeDefinition {
     strictProps: AlivenessVector.StrictProps;
     requiredProps: 'entityId';
     apiName: 'AlivenessVector';
-    description: 'Computed aliveness state A(t) = ⟨M, D, C, P, G⟩ — five independent dimensions, never summed.';
+    description: 'The five-dimensional aliveness vector A(t)=⟨M,D,C,P,G⟩ computed from observation cycles; never reduced to a single scalar.';
     displayName: 'Aliveness Vector';
     icon: {
       type: 'blueprint';
@@ -155,19 +176,31 @@ export interface AlivenessVector extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      idealStateRanges: $ObjectMetadata.Link<IdealStateRange, false>;
-      sourceCycles: $ObjectMetadata.Link<ObservationCycle, true>;
+      observationCycle: $ObjectMetadata.Link<ObservationCycle, false>;
+      organismApp: $ObjectMetadata.Link<OrganismApp, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CComponent'
+       */
+      cComponent: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -183,33 +216,9 @@ export interface AlivenessVector extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DimensionC'
+       *   display name: 'DComponent'
        */
-      dimensionC: $PropertyDef<'double', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'DimensionD'
-       */
-      dimensionD: $PropertyDef<'double', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'DimensionG'
-       */
-      dimensionG: $PropertyDef<'double', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'DimensionM'
-       */
-      dimensionM: $PropertyDef<'double', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'DimensionP'
-       */
-      dimensionP: $PropertyDef<'double', 'nullable', 'single'>;
+      dComponent: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -231,9 +240,39 @@ export interface AlivenessVector extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'GComponent'
+       */
+      gComponent: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'MComponent'
+       */
+      mComponent: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'PComponent'
+       */
+      pComponent: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

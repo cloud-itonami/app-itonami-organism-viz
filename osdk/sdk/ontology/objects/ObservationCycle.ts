@@ -21,19 +21,23 @@ export namespace ObservationCycle {
     | 'axisLabel'
     | 'axisMax'
     | 'axisValue'
+    | 'canonicalTargetId'
+    | 'cellCount'
     | 'createdAt'
+    | 'cycleIndex'
     | 'cycleText'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'recordedAt'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly alivenessVectors: $SingleLinkAccessor<AlivenessVector>;
-    readonly organismApp: OrganismApp.ObjectSet;
+    readonly alivenessVectors: AlivenessVector.ObjectSet;
+    readonly organismApp: $SingleLinkAccessor<OrganismApp>;
   }
 
   export interface Props {
@@ -58,9 +62,27 @@ export namespace ObservationCycle {
     /**
      *   property status: active
      *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CellCount'
+     */
+    readonly cellCount: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CycleIndex'
+     */
+    readonly cycleIndex: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -94,9 +116,15 @@ export namespace ObservationCycle {
     /**
      *   property status: active
      *
-     *   display name: 'RecordedAt'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly recordedAt: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -139,7 +167,7 @@ export interface ObservationCycle extends $ObjectTypeDefinition {
     strictProps: ObservationCycle.StrictProps;
     requiredProps: 'entityId';
     apiName: 'ObservationCycle';
-    description: 'A single observation cycle recording axis values and narrative text for an organism.';
+    description: 'A single observation cycle recording axis values (Motion, etc.) and cell counts for aliveness computation.';
     displayName: 'Observation Cycle';
     icon: {
       type: 'blueprint';
@@ -148,14 +176,14 @@ export interface ObservationCycle extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      alivenessVectors: $ObjectMetadata.Link<AlivenessVector, false>;
-      organismApp: $ObjectMetadata.Link<OrganismApp, true>;
+      alivenessVectors: $ObjectMetadata.Link<AlivenessVector, true>;
+      organismApp: $ObjectMetadata.Link<OrganismApp, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -182,9 +210,27 @@ export interface ObservationCycle extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CellCount'
+       */
+      cellCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CycleIndex'
+       */
+      cycleIndex: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -218,9 +264,15 @@ export interface ObservationCycle extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'RecordedAt'
+       *   display name: 'OntologyVerificationState'
        */
-      recordedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
