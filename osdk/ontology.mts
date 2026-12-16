@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,74 +34,145 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-organism-viz under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
 
-export const objObservationCycle = defineObject({
-  apiName: "ObservationCycle",
-  displayName: "Observation Cycle",
-  pluralDisplayName: "Observation Cycles",
-  description: "A single observation cycle recording axis values and narrative text for an organism.",
+export const objOrganismApp = defineObject({
+  apiName: "OrganismApp",
+  displayName: "Organism App",
+  pluralDisplayName: "Organism Apps",
+  description: "The top-level organism visualization application instance that owns observation cycles, aliveness vectors, and pruning candidates.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
+    appTitle: str(),
+    storageKey: str(),
+    storeId: str(),
+    lastModifiedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objObservationCycle = defineObject({
+  apiName: "ObservationCycle",
+  displayName: "Observation Cycle",
+  pluralDisplayName: "Observation Cycles",
+  description: "A single observation cycle recording axis values (Motion, etc.) and cell counts for aliveness computation.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    cycleIndex: int(),
     cycleText: str(),
     axisLabel: str(),
     axisValue: int(),
     axisMax: int(),
-    recordedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    cellCount: int(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -108,22 +182,25 @@ export const objAlivenessVector = defineObject({
   apiName: "AlivenessVector",
   displayName: "Aliveness Vector",
   pluralDisplayName: "Aliveness Vectors",
-  description: "Computed aliveness state A(t) = ⟨M, D, C, P, G⟩ — five independent dimensions, never summed.",
+  description: "The five-dimensional aliveness vector A(t)=⟨M,D,C,P,G⟩ computed from observation cycles; never reduced to a single scalar.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    dimensionM: dbl(),
-    dimensionD: dbl(),
-    dimensionC: dbl(),
-    dimensionP: dbl(),
-    dimensionG: dbl(),
+    mComponent: dbl(),
+    dComponent: dbl(),
+    cComponent: dbl(),
+    pComponent: dbl(),
+    gComponent: dbl(),
     computedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -133,20 +210,23 @@ export const objIdealStateRange = defineObject({
   apiName: "IdealStateRange",
   displayName: "Ideal State Range",
   pluralDisplayName: "Ideal State Ranges",
-  description: "A symbol range definition used to check whether observed values fall within acceptable bounds.",
+  description: "A named symbol range defining the ideal state for a given metric (e.g. v_adr, n_cells) used during range reconciliation.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
     symbolName: str(),
-    rangeMin: dbl(),
-    rangeMax: dbl(),
-    isWithinBounds: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    lowerBound: dbl(),
+    upperBound: dbl(),
+    isWithinRange: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -156,20 +236,23 @@ export const objCellAssessment = defineObject({
   apiName: "CellAssessment",
   displayName: "Cell Assessment",
   pluralDisplayName: "Cell Assessments",
-  description: "An evaluation record for a single cell within the organism ecosystem.",
+  description: "An individual assessment of a cell within the organism, evaluating its state against ideal ranges.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
     cellLabel: str(),
-    cellCount: int(),
     assessmentScore: dbl(),
+    isViable: bool(),
     assessedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -179,60 +262,31 @@ export const objPruningCandidate = defineObject({
   apiName: "PruningCandidate",
   displayName: "Pruning Candidate",
   pluralDisplayName: "Pruning Candidates",
-  description: "A reported pruning candidate — the app never removes it; a human decides whether to prune.",
+  description: "A reported candidate for pruning; the app never deletes it automatically — a human decides whether to prune.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
     candidateLabel: str(),
-    pruningRationale: str(),
+    pruningScore: dbl(),
     isApproved: bool(),
     reportedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const objOrganismApp = defineObject({
-  apiName: "OrganismApp",
-  displayName: "Organism App",
-  pluralDisplayName: "Organism Apps",
-  description: "The top-level application entity that aggregates cycles, aliveness vectors, and assessments.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    appTitle: str(),
-    storageKey: str(),
-    isActive: bool(),
-    lastEvaluatedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const linkCycleBelongsToOrganism = defineLink({
-  apiName: "cycleBelongsToOrganism",
+export const linkOrganismHasObservationCycle = defineLink({
+  apiName: "organismHasObservationCycle",
   one: {
-    object: objObservationCycle,
-    metadata: {
-      apiName: "organismApp",
-      displayName: "organismApp",
-      pluralDisplayName: "organismApp",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
     object: objOrganismApp,
     metadata: {
       apiName: "observationCycles",
@@ -241,21 +295,44 @@ export const linkCycleBelongsToOrganism = defineLink({
       visibility: "NORMAL",
     },
   },
+  toMany: {
+    object: objObservationCycle,
+    metadata: {
+      apiName: "organismApp",
+      displayName: "organismApp",
+      pluralDisplayName: "organismApp",
+      visibility: "NORMAL",
+    },
+  },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkAlivenessDerivedFromCycles = defineLink({
-  apiName: "alivenessDerivedFromCycles",
+export const linkOrganismHasAlivenessVector = defineLink({
+  apiName: "organismHasAlivenessVector",
   one: {
-    object: objAlivenessVector,
+    object: objOrganismApp,
     metadata: {
-      apiName: "sourceCycles",
-      displayName: "sourceCycles",
-      pluralDisplayName: "sourceCycles",
+      apiName: "alivenessVectors",
+      displayName: "alivenessVectors",
+      pluralDisplayName: "alivenessVectors",
       visibility: "NORMAL",
     },
   },
   toMany: {
+    object: objAlivenessVector,
+    metadata: {
+      apiName: "organismApp",
+      displayName: "organismApp",
+      pluralDisplayName: "organismApp",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkObservationCycleYieldsAliveness = defineLink({
+  apiName: "observationCycleYieldsAliveness",
+  one: {
     object: objObservationCycle,
     metadata: {
       apiName: "alivenessVectors",
@@ -264,22 +341,22 @@ export const linkAlivenessDerivedFromCycles = defineLink({
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "entityId",
-});
-
-export const linkIdealStateChecksRange = defineLink({
-  apiName: "idealStateChecksRange",
-  one: {
-    object: objIdealStateRange,
+  toMany: {
+    object: objAlivenessVector,
     metadata: {
-      apiName: "alivenessVector",
-      displayName: "alivenessVector",
-      pluralDisplayName: "alivenessVector",
+      apiName: "observationCycle",
+      displayName: "observationCycle",
+      pluralDisplayName: "observationCycle",
       visibility: "NORMAL",
     },
   },
-  toMany: {
-    object: objAlivenessVector,
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkOrganismHasIdealStateRange = defineLink({
+  apiName: "organismHasIdealStateRange",
+  one: {
+    object: objOrganismApp,
     metadata: {
       apiName: "idealStateRanges",
       displayName: "idealStateRanges",
@@ -287,13 +364,8 @@ export const linkIdealStateChecksRange = defineLink({
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "entityId",
-});
-
-export const linkCellAssessmentBelongsToOrganism = defineLink({
-  apiName: "cellAssessmentBelongsToOrganism",
-  one: {
-    object: objCellAssessment,
+  toMany: {
+    object: objIdealStateRange,
     metadata: {
       apiName: "organismApp",
       displayName: "organismApp",
@@ -301,30 +373,12 @@ export const linkCellAssessmentBelongsToOrganism = defineLink({
       visibility: "NORMAL",
     },
   },
-  toMany: {
-    object: objOrganismApp,
-    metadata: {
-      apiName: "cellAssessments",
-      displayName: "cellAssessments",
-      pluralDisplayName: "cellAssessments",
-      visibility: "NORMAL",
-    },
-  },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkPruningCandidateTargetsOrganism = defineLink({
-  apiName: "pruningCandidateTargetsOrganism",
+export const linkOrganismHasPruningCandidate = defineLink({
+  apiName: "organismHasPruningCandidate",
   one: {
-    object: objPruningCandidate,
-    metadata: {
-      apiName: "organismApp",
-      displayName: "organismApp",
-      pluralDisplayName: "organismApp",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
     object: objOrganismApp,
     metadata: {
       apiName: "pruningCandidates",
@@ -333,20 +387,75 @@ export const linkPruningCandidateTargetsOrganism = defineLink({
       visibility: "NORMAL",
     },
   },
+  toMany: {
+    object: objPruningCandidate,
+    metadata: {
+      apiName: "organismApp",
+      displayName: "organismApp",
+      pluralDisplayName: "organismApp",
+      visibility: "NORMAL",
+    },
+  },
   manyForeignKeyProperty: "entityId",
+});
+
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "organismVizAlivenessToRepositoryAnchor",
+  one: {
+    object: extRepositoryAnchor as unknown as ObjectType,
+    metadata: {
+      apiName: "organismVizAlivenessGovernedRecords",
+      displayName: "organismVizAlivenessGovernedRecords",
+      pluralDisplayName: "organismVizAlivenessGovernedRecords",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objOrganismApp,
+    metadata: {
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "organismVizAlivenessToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "organismVizAlivenessDomainItems",
+      displayName: "organismVizAlivenessDomainItems",
+      pluralDisplayName: "organismVizAlivenessDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objOrganismApp,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
 });
 
 export const actionRecordObservationCycle = defineCreateObjectAction({
   objectType: objObservationCycle,
   apiName: "record-observation-cycle",
   displayName: "Record Observation Cycle",
-  description: "Records a new observation cycle by parsing axis lines from pasted text.",
+  description: "Records a new observation cycle by parsing axis lines (e.g. Motion / 7 / 10) from pasted text and creating a cycle entity.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
+    cycleIndex: reqInt(),
     cycleText: reqStr(),
     axisLabel: reqStr(),
-    axisValue: reqInt(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -359,13 +468,13 @@ export const actionComputeAlivenessVector = defineCreateObjectAction({
   objectType: objAlivenessVector,
   apiName: "compute-aliveness-vector",
   displayName: "Compute Aliveness Vector",
-  description: "Computes the five-dimension aliveness vector A(t) = ⟨M,D,C,P,G⟩ from recorded cycles.",
+  description: "Computes the five-dimensional aliveness vector A(t)=⟨M,D,C,P,G⟩ from linked observation cycles without producing a scalar total.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    dimensionM: reqDbl(),
-    dimensionD: reqDbl(),
-    dimensionC: reqDbl(),
+    mComponent: reqDbl(),
+    dComponent: reqDbl(),
+    cComponent: reqDbl(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -378,13 +487,13 @@ export const actionCheckIdealStateRange = defineCreateObjectAction({
   objectType: objIdealStateRange,
   apiName: "check-ideal-state-range",
   displayName: "Check Ideal State Range",
-  description: "Compares observed symbol values against defined ideal-state ranges.",
+  description: "Reconciles current organism metrics against defined ideal state ranges (e.g. v_adr, n_cells) and updates isWithinRange.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     symbolName: reqStr(),
-    rangeMin: reqDbl(),
-    rangeMax: reqDbl(),
+    lowerBound: reqDbl(),
+    upperBound: reqDbl(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -397,13 +506,13 @@ export const actionAssessCell = defineCreateObjectAction({
   objectType: objCellAssessment,
   apiName: "assess-cell",
   displayName: "Assess Cell",
-  description: "Performs an evaluation of a single cell and records the assessment score.",
+  description: "Performs an individual cell assessment, evaluating viability and scoring against ideal state ranges.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     cellLabel: reqStr(),
-    cellCount: reqInt(),
     assessmentScore: reqDbl(),
+    isViable: reqBool(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -416,12 +525,12 @@ export const actionReportPruningCandidate = defineCreateObjectAction({
   objectType: objPruningCandidate,
   apiName: "report-pruning-candidate",
   displayName: "Report Pruning Candidate",
-  description: "Reports a pruning candidate for human review — the app never removes it automatically.",
+  description: "Reports a pruning candidate for human review; the organism app never auto-deletes — the human decides.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     candidateLabel: reqStr(),
-    pruningRationale: reqStr(),
+    pruningScore: reqDbl(),
     isApproved: reqBool(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),

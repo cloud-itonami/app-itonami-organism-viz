@@ -18,19 +18,22 @@ import type {
 export namespace PruningCandidate {
   export type PropertyKeys =
     | 'candidateLabel'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
     | 'isApproved'
-    | 'pruningRationale'
+    | 'ontologyVerificationState'
+    | 'pruningScore'
     | 'reportedAt'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly organismApp: OrganismApp.ObjectSet;
+    readonly organismApp: $SingleLinkAccessor<OrganismApp>;
   }
 
   export interface Props {
@@ -40,6 +43,12 @@ export namespace PruningCandidate {
      *   display name: 'CandidateLabel'
      */
     readonly candidateLabel: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -79,15 +88,27 @@ export namespace PruningCandidate {
     /**
      *   property status: active
      *
-     *   display name: 'PruningRationale'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly pruningRationale: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'PruningScore'
+     */
+    readonly pruningScore: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'ReportedAt'
      */
     readonly reportedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -130,7 +151,7 @@ export interface PruningCandidate extends $ObjectTypeDefinition {
     strictProps: PruningCandidate.StrictProps;
     requiredProps: 'entityId';
     apiName: 'PruningCandidate';
-    description: 'A reported pruning candidate — the app never removes it; a human decides whether to prune.';
+    description: 'A reported candidate for pruning; the app never deletes it automatically — a human decides whether to prune.';
     displayName: 'Pruning Candidate';
     icon: {
       type: 'blueprint';
@@ -139,13 +160,13 @@ export interface PruningCandidate extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      organismApp: $ObjectMetadata.Link<OrganismApp, true>;
+      organismApp: $ObjectMetadata.Link<OrganismApp, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -157,6 +178,12 @@ export interface PruningCandidate extends $ObjectTypeDefinition {
        *   display name: 'CandidateLabel'
        */
       candidateLabel: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -196,15 +223,27 @@ export interface PruningCandidate extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'PruningRationale'
+       *   display name: 'OntologyVerificationState'
        */
-      pruningRationale: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'PruningScore'
+       */
+      pruningScore: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'ReportedAt'
        */
       reportedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

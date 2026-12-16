@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { AlivenessVector } from './AlivenessVector.js';
+import type { OrganismApp } from './OrganismApp.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,23 +17,32 @@ import type {
 
 export namespace IdealStateRange {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isWithinBounds'
-    | 'rangeMax'
-    | 'rangeMin'
+    | 'isWithinRange'
+    | 'lowerBound'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'symbolName'
     | 'updatedAt'
+    | 'upperBound'
     | 'validationDigest';
 
   export interface Links {
-    readonly alivenessVector: AlivenessVector.ObjectSet;
+    readonly organismApp: $SingleLinkAccessor<OrganismApp>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -67,21 +76,27 @@ export namespace IdealStateRange {
     /**
      *   property status: active
      *
-     *   display name: 'IsWithinBounds'
+     *   display name: 'IsWithinRange'
      */
-    readonly isWithinBounds: $PropType['boolean'] | undefined;
+    readonly isWithinRange: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RangeMax'
+     *   display name: 'LowerBound'
      */
-    readonly rangeMax: $PropType['double'] | undefined;
+    readonly lowerBound: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RangeMin'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly rangeMin: $PropType['double'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -94,6 +109,12 @@ export namespace IdealStateRange {
      *   display name: 'UpdatedAt'
      */
     readonly updatedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'UpperBound'
+     */
+    readonly upperBound: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -130,7 +151,7 @@ export interface IdealStateRange extends $ObjectTypeDefinition {
     strictProps: IdealStateRange.StrictProps;
     requiredProps: 'entityId';
     apiName: 'IdealStateRange';
-    description: 'A symbol range definition used to check whether observed values fall within acceptable bounds.';
+    description: 'A named symbol range defining the ideal state for a given metric (e.g. v_adr, n_cells) used during range reconciliation.';
     displayName: 'Ideal State Range';
     icon: {
       type: 'blueprint';
@@ -139,18 +160,24 @@ export interface IdealStateRange extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      alivenessVector: $ObjectMetadata.Link<AlivenessVector, true>;
+      organismApp: $ObjectMetadata.Link<OrganismApp, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -184,21 +211,27 @@ export interface IdealStateRange extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsWithinBounds'
+       *   display name: 'IsWithinRange'
        */
-      isWithinBounds: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isWithinRange: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RangeMax'
+       *   display name: 'LowerBound'
        */
-      rangeMax: $PropertyDef<'double', 'nullable', 'single'>;
+      lowerBound: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RangeMin'
+       *   display name: 'OntologyVerificationState'
        */
-      rangeMin: $PropertyDef<'double', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -211,6 +244,12 @@ export interface IdealStateRange extends $ObjectTypeDefinition {
        *   display name: 'UpdatedAt'
        */
       updatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'UpperBound'
+       */
+      upperBound: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *

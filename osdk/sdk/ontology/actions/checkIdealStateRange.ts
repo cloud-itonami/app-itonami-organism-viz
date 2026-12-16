@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace checkIdealStateRange {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -41,23 +47,29 @@ export namespace checkIdealStateRange {
       nullable: false;
       type: 'string';
     };
-    isWithinBounds: {
-      displayName: 'IsWithinBounds';
+    isWithinRange: {
+      displayName: 'IsWithinRange';
       multiplicity: false;
       nullable: true;
       type: 'boolean';
     };
-    rangeMax: {
-      displayName: 'RangeMax';
+    lowerBound: {
+      displayName: 'LowerBound';
       multiplicity: false;
       nullable: false;
       type: 'double';
     };
-    rangeMin: {
-      displayName: 'RangeMin';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
-      nullable: false;
-      type: 'double';
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     symbolName: {
       displayName: 'SymbolName';
@@ -71,6 +83,12 @@ export namespace checkIdealStateRange {
       nullable: true;
       type: 'timestamp';
     };
+    upperBound: {
+      displayName: 'UpperBound';
+      multiplicity: false;
+      nullable: false;
+      type: 'double';
+    };
     validationDigest: {
       displayName: 'ValidationDigest';
       multiplicity: false;
@@ -80,9 +98,11 @@ export namespace checkIdealStateRange {
   };
 
   /**
-   * Compares observed symbol values against defined ideal-state ranges.
+   * Reconciles current organism metrics against defined ideal state ranges (e.g. v_adr, n_cells) and updates isWithinRange.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
@@ -93,15 +113,19 @@ export namespace checkIdealStateRange {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isWithinBounds?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly isWithinRange?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly rangeMax: ActionParam.PrimitiveType<'double'>;
+    readonly lowerBound: ActionParam.PrimitiveType<'double'>;
 
-    readonly rangeMin: ActionParam.PrimitiveType<'double'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly symbolName: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly upperBound: ActionParam.PrimitiveType<'double'>;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
   }
@@ -109,7 +133,7 @@ export namespace checkIdealStateRange {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Compares observed symbol values against defined ideal-state ranges.
+     * Reconciles current organism metrics against defined ideal state ranges (e.g. v_adr, n_cells) and updates isWithinRange.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: checkIdealStateRange.Params,
@@ -124,28 +148,31 @@ export namespace checkIdealStateRange {
 }
 
 /**
- * Compares observed symbol values against defined ideal-state ranges.
+ * Reconciles current organism metrics against defined ideal state ranges (e.g. v_adr, n_cells) and updates isWithinRange.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isWithinBounds]
- * @param {ActionParam.PrimitiveType<"double">} rangeMax
- * @param {ActionParam.PrimitiveType<"double">} rangeMin
+ * @param {ActionParam.PrimitiveType<"boolean">} [isWithinRange]
+ * @param {ActionParam.PrimitiveType<"double">} lowerBound
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"string">} symbolName
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
+ * @param {ActionParam.PrimitiveType<"double">} upperBound
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface checkIdealStateRange extends ActionDefinition<checkIdealStateRange.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'checkIdealStateRange';
-    description: 'Compares observed symbol values against defined ideal-state ranges.';
+    description: 'Reconciles current organism metrics against defined ideal state ranges (e.g. v_adr, n_cells) and updates isWithinRange.';
     displayName: 'Check Ideal State Range';
     modifiedEntities: {
       IdealStateRange: {

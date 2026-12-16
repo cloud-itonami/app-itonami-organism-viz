@@ -23,11 +23,11 @@ export namespace assessCell {
       nullable: false;
       type: 'double';
     };
-    cellCount: {
-      displayName: 'CellCount';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
-      nullable: false;
-      type: 'integer';
+      nullable: true;
+      type: 'string';
     };
     cellLabel: {
       displayName: 'CellLabel';
@@ -65,6 +65,24 @@ export namespace assessCell {
       nullable: false;
       type: 'string';
     };
+    isViable: {
+      displayName: 'IsViable';
+      multiplicity: false;
+      nullable: false;
+      type: 'boolean';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     updatedAt: {
       displayName: 'UpdatedAt';
       multiplicity: false;
@@ -80,14 +98,14 @@ export namespace assessCell {
   };
 
   /**
-   * Performs an evaluation of a single cell and records the assessment score.
+   * Performs an individual cell assessment, evaluating viability and scoring against ideal state ranges.
    */
   export interface Params {
     readonly assessedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly assessmentScore: ActionParam.PrimitiveType<'double'>;
 
-    readonly cellCount: ActionParam.PrimitiveType<'integer'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly cellLabel: ActionParam.PrimitiveType<'string'>;
 
@@ -101,6 +119,12 @@ export namespace assessCell {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
+    readonly isViable: ActionParam.PrimitiveType<'boolean'>;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
@@ -109,7 +133,7 @@ export namespace assessCell {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Performs an evaluation of a single cell and records the assessment score.
+     * Performs an individual cell assessment, evaluating viability and scoring against ideal state ranges.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: assessCell.Params,
@@ -124,7 +148,7 @@ export namespace assessCell {
 }
 
 /**
- * Performs an evaluation of a single cell and records the assessment score.
+ * Performs an individual cell assessment, evaluating viability and scoring against ideal state ranges.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
@@ -132,20 +156,23 @@ export namespace assessCell {
  * the object, whereas undefined would not modify that property._
  * @param {ActionParam.PrimitiveType<"timestamp">} [assessedAt]
  * @param {ActionParam.PrimitiveType<"double">} assessmentScore
- * @param {ActionParam.PrimitiveType<"integer">} cellCount
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"string">} cellLabel
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
+ * @param {ActionParam.PrimitiveType<"boolean">} isViable
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface assessCell extends ActionDefinition<assessCell.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'assessCell';
-    description: 'Performs an evaluation of a single cell and records the assessment score.';
+    description: 'Performs an individual cell assessment, evaluating viability and scoring against ideal state ranges.';
     displayName: 'Assess Cell';
     modifiedEntities: {
       CellAssessment: {

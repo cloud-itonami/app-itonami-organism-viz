@@ -11,6 +11,18 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace computeAlivenessVector {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    cComponent: {
+      displayName: 'CComponent';
+      multiplicity: false;
+      nullable: false;
+      type: 'double';
+    };
     computedAt: {
       displayName: 'ComputedAt';
       multiplicity: false;
@@ -23,34 +35,10 @@ export namespace computeAlivenessVector {
       nullable: false;
       type: 'timestamp';
     };
-    dimensionC: {
-      displayName: 'DimensionC';
+    dComponent: {
+      displayName: 'DComponent';
       multiplicity: false;
       nullable: false;
-      type: 'double';
-    };
-    dimensionD: {
-      displayName: 'DimensionD';
-      multiplicity: false;
-      nullable: false;
-      type: 'double';
-    };
-    dimensionG: {
-      displayName: 'DimensionG';
-      multiplicity: false;
-      nullable: true;
-      type: 'double';
-    };
-    dimensionM: {
-      displayName: 'DimensionM';
-      multiplicity: false;
-      nullable: false;
-      type: 'double';
-    };
-    dimensionP: {
-      displayName: 'DimensionP';
-      multiplicity: false;
-      nullable: true;
       type: 'double';
     };
     egressPermitted: {
@@ -71,10 +59,40 @@ export namespace computeAlivenessVector {
       nullable: false;
       type: 'string';
     };
+    gComponent: {
+      displayName: 'GComponent';
+      multiplicity: false;
+      nullable: true;
+      type: 'double';
+    };
     governanceStatus: {
       displayName: 'GovernanceStatus';
       multiplicity: false;
       nullable: false;
+      type: 'string';
+    };
+    mComponent: {
+      displayName: 'MComponent';
+      multiplicity: false;
+      nullable: false;
+      type: 'double';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    pComponent: {
+      displayName: 'PComponent';
+      multiplicity: false;
+      nullable: true;
+      type: 'double';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -92,22 +110,18 @@ export namespace computeAlivenessVector {
   };
 
   /**
-   * Computes the five-dimension aliveness vector A(t) = ⟨M,D,C,P,G⟩ from recorded cycles.
+   * Computes the five-dimensional aliveness vector A(t)=⟨M,D,C,P,G⟩ from linked observation cycles without producing a scalar total.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly cComponent: ActionParam.PrimitiveType<'double'>;
+
     readonly computedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly dimensionC: ActionParam.PrimitiveType<'double'>;
-
-    readonly dimensionD: ActionParam.PrimitiveType<'double'>;
-
-    readonly dimensionG?: ActionParam.PrimitiveType<'double'> | null;
-
-    readonly dimensionM: ActionParam.PrimitiveType<'double'>;
-
-    readonly dimensionP?: ActionParam.PrimitiveType<'double'> | null;
+    readonly dComponent: ActionParam.PrimitiveType<'double'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -115,7 +129,17 @@ export namespace computeAlivenessVector {
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
+    readonly gComponent?: ActionParam.PrimitiveType<'double'> | null;
+
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
+
+    readonly mComponent: ActionParam.PrimitiveType<'double'>;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly pComponent?: ActionParam.PrimitiveType<'double'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,7 +149,7 @@ export namespace computeAlivenessVector {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Computes the five-dimension aliveness vector A(t) = ⟨M,D,C,P,G⟩ from recorded cycles.
+     * Computes the five-dimensional aliveness vector A(t)=⟨M,D,C,P,G⟩ from linked observation cycles without producing a scalar total.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: computeAlivenessVector.Params,
@@ -140,30 +164,33 @@ export namespace computeAlivenessVector {
 }
 
 /**
- * Computes the five-dimension aliveness vector A(t) = ⟨M,D,C,P,G⟩ from recorded cycles.
+ * Computes the five-dimensional aliveness vector A(t)=⟨M,D,C,P,G⟩ from linked observation cycles without producing a scalar total.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"double">} cComponent
  * @param {ActionParam.PrimitiveType<"timestamp">} [computedAt]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"double">} dimensionC
- * @param {ActionParam.PrimitiveType<"double">} dimensionD
- * @param {ActionParam.PrimitiveType<"double">} [dimensionG]
- * @param {ActionParam.PrimitiveType<"double">} dimensionM
- * @param {ActionParam.PrimitiveType<"double">} [dimensionP]
+ * @param {ActionParam.PrimitiveType<"double">} dComponent
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
+ * @param {ActionParam.PrimitiveType<"double">} [gComponent]
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
+ * @param {ActionParam.PrimitiveType<"double">} mComponent
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"double">} [pComponent]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface computeAlivenessVector extends ActionDefinition<computeAlivenessVector.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'computeAlivenessVector';
-    description: 'Computes the five-dimension aliveness vector A(t) = ⟨M,D,C,P,G⟩ from recorded cycles.';
+    description: 'Computes the five-dimensional aliveness vector A(t)=⟨M,D,C,P,G⟩ from linked observation cycles without producing a scalar total.';
     displayName: 'Compute Aliveness Vector';
     modifiedEntities: {
       AlivenessVector: {
