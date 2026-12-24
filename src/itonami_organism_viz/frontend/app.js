@@ -231,20 +231,26 @@ function selectEntity(id) {
   // render the entity card
   const pruneTag = (ent.pruning_severity || 0) > 0 ? ` 🪒×${ent.pruning_severity}` : "";
   $("#entity-title").textContent = `${kindIcon(ent.kind)} ${ent.title}${pruneTag}`;
-  $("#entity-sub").innerHTML =
-    `${ent.kind} · <code>${ent.id}</code> · ` +
-    `neighbors: ${(ent.neighbors || []).map(n =>
-      `<a href="#" data-jump="${escapeAttr(n)}">${n}</a>`).join(", ") || "—"}`;
-  $("#entity-sub").querySelectorAll("[data-jump]").forEach(a => {
-    a.addEventListener("click", (ev) => { ev.preventDefault(); selectEntity(a.getAttribute("data-jump")); });
+  const links = (ent.neighbors || []).flatMap((n, i) => {
+    const a = textEl("a", n);
+    a.setAttribute("href", "#");
+    a.addEventListener("click", (ev) => { ev.preventDefault(); selectEntity(n); });
+    return i ? [", ", a] : [a];
   });
+  $("#entity-sub").replaceChildren(`${ent.kind} · `, textEl("code", ent.id), " · neighbors: ", ...(links.length ? links : ["—"]));
   $("#entity-state").textContent = JSON.stringify(ent.state || {}, null, 2);
   const log = $("#chat-log");
   appendMsg(log, "them", ent.chat_invite || "(silent)", ent.title);
   log.scrollTop = log.scrollHeight;
 }
 
-function escapeAttr(s) { return String(s).replace(/"/g, "&quot;"); }
+// Ids, titles and reasons come from repository files. They only ever become
+// text nodes: this file must not assign innerHTML.
+function textEl(tag, text) {
+  const e = document.createElement(tag);
+  e.textContent = text;
+  return e;
+}
 
 function kindIcon(kind) {
   return ({
@@ -322,19 +328,38 @@ function pushActivity(ev) {
 function renderPruning(s) {
   const list = $("#pruning-list");
   if (!list) return;
-  list.innerHTML = "";
+  list.replaceChildren();
   const cands = s.pruning || [];
   if (!cands.length) {
-    list.innerHTML = '<li class="muted">候補なし — 盆栽は overgrowth なく健全に伸びている</li>';
+    const none = textEl("li", "候補なし — 盆栽は overgrowth なく健全に伸びている");
+    none.className = "muted";
+    list.appendChild(none);
     return;
   }
   for (const c of cands.slice(0, 30)) {
     const li = document.createElement("li");
     li.className = `sev${c.severity}`;
-    li.innerHTML = `🪒 <code>${c.id}</code> · idle ${c.idle_days}日 · ${c.reasons.join("; ")}`;
+    li.append("🪒 ", textEl("code", c.id), ` · idle ${c.idle_days}日 · ${c.reasons.join("; ")}`);
     li.addEventListener("click", () => selectEntity(c.id));
     list.appendChild(li);
   }
+}
+
+// The server sends something at least every 2 s. When the stream breaks or goes
+// quiet, say that the picture is old until a new state arrives.
+const QUIET_MS = 15000;
+let quietTimer = null;
+
+function showStale(reason) {
+  const from = state ? new Date(state.timestamp * 1000).toLocaleTimeString("ja-JP") + " 時点の古い情報です" : "まだ何も受け取っていません";
+  $("#stale").textContent = `⚠ ${reason}。表示は最新ではありません（${from}）。`;
+  $("#stale").hidden = false;
+}
+
+function heard(freshState) {
+  clearTimeout(quietTimer);
+  quietTimer = setTimeout(() => showStale("サーバーからの更新が止まっています"), QUIET_MS);
+  if (freshState) $("#stale").hidden = true;
 }
 
 async function fetchState() {
@@ -348,13 +373,20 @@ async function fetchState() {
   } catch (e) {
     $("#status-pill").textContent = "fetch error: " + e.message;
     $("#status-pill").className = "pill bad";
+    showStale("状態を取得できませんでした");
   }
 }
 
 function startSSE() {
   const es = new EventSource("/api/events");
+  heard(false);
   es.onopen = () => { $("#status-pill").textContent = "stream open"; $("#status-pill").className = "pill ok"; };
-  es.onerror = () => { $("#status-pill").textContent = "stream reconnecting…"; $("#status-pill").className = "pill bad"; };
+  es.onerror = () => {
+    const closed = es.readyState === 2; // the browser will not retry
+    $("#status-pill").textContent = closed ? "stream closed" : "stream reconnecting…";
+    $("#status-pill").className = "pill bad";
+    showStale(closed ? "接続が終わりました。ページを読み込み直してください" : "接続が切れました。再接続しています");
+  };
   es.onmessage = (m) => {
     try {
       const ev = JSON.parse(m.data);
@@ -366,6 +398,7 @@ function startSSE() {
           renderPruning(state);
         }
       }
+      heard(Boolean(ev.state));
       if (ev.type !== "heartbeat") pushActivity(ev);
     } catch {}
   };
