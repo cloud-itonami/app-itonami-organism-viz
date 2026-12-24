@@ -17,6 +17,8 @@
     </div>
   </header>
 
+  <div id="stale" role="alert" hidden></div>
+
   <main>
     <section id="bonsai-wrap">
       <svg id="bonsai" viewBox="0 0 1000 800" preserveAspectRatio="xMidYMid meet" role="img"
@@ -41,8 +43,9 @@
 
       <div id="chat">
         <div id="chat-log"></div>
+        <p id="chat-notice">送信した文と返事は、この画面につないでいる全員に送られます。個人情報や秘密は書かないでください。</p>
         <form id="chat-form">
-          <input id="chat-input" type="text" placeholder="話しかける… (誰? 目的? 状態? 次? 関係?)" autocomplete="off">
+          <input id="chat-input" type="text" aria-describedby="chat-notice" placeholder="話しかける… (誰? 目的? 状態? 次? 関係?)" autocomplete="off">
           <button type="submit">送信</button>
         </form>
       </div>
